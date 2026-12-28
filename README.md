@@ -6,11 +6,15 @@ HelloID is not Face ID. This laptop has no depth sensor and no Secure Enclave. U
 
 ## Install
 
+Build and install it with Apple's command line tools:
+
 ```sh
 sudo bash build.sh install
 ```
 
 Open **HelloID** in Applications and choose **Set Up HelloID**. The same window sets it up again or turns it off, which also deletes the face data. Each of these asks for your typed password.
+
+To remove HelloID, turn it off in its window first. Then delete `HelloID.app` in Applications, and `ux582-face` and `pam_ux582_face.so` in `/usr/local/libexec`.
 
 | Where | How to use it |
 |---|---|
@@ -36,13 +40,13 @@ In System Settings, Lock Screen, set "Require password after screen saver begins
 
 ## How it works
 
-The camera alternates its infrared light. HelloID compares each lit picture with the unlit one, so a face on a phone or monitor should fail. It then compares a face print from Apple's Vision framework with yours and needs two matches in a row. Only the prints are stored, in a folder that only root can read. Pictures are never saved.
+The camera alternates its infrared light. HelloID compares each lit picture with the unlit one, so a face on a phone or monitor should fail. It then compares a face print from Apple's Vision framework with yours and needs two matches in a row. It stores only the prints, in a folder that only root can read, and never saves pictures.
 
-A PAM module asks for the look. `build.sh` installs it, and **Set Up HelloID** adds its lines to `/etc/pam.d/authorization`, `/etc/pam.d/screensaver`, and, on Tahoe, `/etc/pam.d/screensaver_new`. HelloID checks that macOS accepts the changed files and restores the originals if it does not. It answers only for the person whose session is on the laptop's own screen. On any error, macOS asks for the password.
+A PAM module asks for the look. **Set Up HelloID** adds its lines to `/etc/pam.d/authorization`, `/etc/pam.d/screensaver`, and, on Tahoe, `/etc/pam.d/screensaver_new`. It checks that macOS accepts the changed files and restores the originals if it does not. HelloID answers only for the person whose session is on the laptop's own screen. On any error, macOS asks for the password.
 
 At the login window HelloID never answers yes, because macOS would then try the empty password on the keychain. It cancels the request, and macOS logs in the way it does after a restart.
 
-Locking the screen also locks the keys of saved passwords. With automatic login macOS keeps your password in `/etc/kcpassword`. After a match on the lock screen, HelloID reads it there and hands it to the keychain service. Without automatic login, passwords saved in iCloud Keychain stay locked until you type yours.
+Locking the screen also locks the keys of saved passwords. With automatic login, macOS keeps your password in `/etc/kcpassword`, and HelloID unlocks the keys with it after a match. Without automatic login, passwords saved in iCloud Keychain stay locked until you type yours.
 
 ## Risks
 
@@ -60,6 +64,6 @@ Locking the screen also locks the keys of saved passwords. With automatic login 
 - The switch for the login window was tried with a simulated match, not with a real face.
 - On a public set of 400 ordinary photos of 40 people, none of 77,221 pairs of different people matched, and 2.0% of the pairs of the same person were missed. Pictures from this camera may give other numbers.
 
-## License
+## License and disclaimer
 
-[GNU GPL v3](LICENSE)
+[GNU GPL v3](LICENSE), without any warranty. You use it at your own risk. This is an independent project, which ASUS and Apple did not make or approve.
