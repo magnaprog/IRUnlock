@@ -6,11 +6,9 @@ HelloID is not Face ID. This laptop has no depth sensor and no Secure Enclave. U
 
 ## Install
 
-Build and install it with Apple's command line tools:
+Download the installer from [Releases](https://github.com/magnaprog/IRUnlock/releases) and open it. It is not signed with an Apple developer account, so macOS blocks it the first time. To allow it, choose **Open Anyway** in System Settings, Privacy & Security.
 
-```sh
-sudo bash build.sh install
-```
+You can also build it with Apple's command line tools: `sudo bash build.sh install` builds and installs it, and `bash package.sh` makes the installer.
 
 Open **HelloID** in Applications and choose **Set Up HelloID**. The same window sets it up again or turns it off, which also deletes the face data. Each of these asks for your typed password.
 

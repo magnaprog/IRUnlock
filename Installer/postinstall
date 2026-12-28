@@ -1,0 +1,3 @@
+#!/bin/bash
+# Only root may replace the program that unlocks the Mac. Homebrew can own this folder.
+chown root:wheel /usr/local/libexec && chmod 755 /usr/local/libexec
