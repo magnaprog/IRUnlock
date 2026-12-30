@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Kevin Lee. Licensed under the GNU GPL v3. See LICENSE.
+
 // The HelloID window: what opening HelloID.app shows. It runs as the person at the laptop and only borrows
 // administrator rights to save or delete the face prints. Like Touch ID, both need the typed password.
 #import "Panel.h"

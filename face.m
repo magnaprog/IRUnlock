@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Kevin Lee. Licensed under the GNU GPL v3. See LICENSE.
+
 // ux582-face: recognise the owner with the infrared camera.
 //   sudo /usr/local/libexec/ux582-face enroll       store face prints for the user who ran sudo
 //   sudo /usr/local/libexec/ux582-face test         try a match and show the score

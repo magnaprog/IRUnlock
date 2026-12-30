@@ -66,4 +66,6 @@ Locking the screen also locks the keys of saved passwords. With automatic login,
 
 ## License and disclaimer
 
+Copyright (c) 2026 Kevin Lee.
+
 [GNU GPL v3](LICENSE), without any warranty. You use it at your own risk. This is an independent project, which ASUS and Apple did not make or approve.
