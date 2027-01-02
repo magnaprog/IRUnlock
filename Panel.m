@@ -218,10 +218,12 @@ int PanelRun(NSString *service) {
     // The lock screen keeps its own password field, so only the glyph appears below it.
     const BOOL hint = [service isEqual:@"password"], lock = hint || [service isEqual:@"screensaver"];
     const NSSize size = hint ? NSMakeSize(260, 132) : lock ? NSMakeSize(132, 132) : NSMakeSize(260, 306);
-    const NSRect screen = NSScreen.screens.firstObject.frame;
-    const NSRect frame = NSMakeRect(NSMidX(screen) - size.width / 2,
-        NSMaxY(screen) - NSHeight(screen) * (lock ? 0.6 : 0.2) - size.height, size.width, size.height);
-    HelloPanel *panel = [[HelloPanel alloc] initWithContentRect:frame
+    NSRect (^place)(void) = ^NSRect {
+        const NSRect screen = NSScreen.screens.firstObject.frame;
+        return NSMakeRect(NSMidX(screen) - size.width / 2,
+            NSMaxY(screen) - NSHeight(screen) * (lock ? 0.6 : 0.2) - size.height, size.width, size.height);
+    };
+    HelloPanel *panel = [[HelloPanel alloc] initWithContentRect:place()
         styleMask:NSWindowStyleMaskBorderless | NSWindowStyleMaskNonactivatingPanel backing:NSBackingStoreBuffered defer:NO];
     panel.opaque = NO;
     panel.backgroundColor = NSColor.clearColor;
@@ -253,6 +255,9 @@ int PanelRun(NSString *service) {
     if (hint) [glass addSubview:text(@"Your password is required to enable HelloID.", [NSFont systemFontOfSize:11], NSColor.labelColor, NSMakeRect(16, 18, 228, 30))];
     [panel orderFrontRegardless];
     raiseAbove(panel);
+    // After a wake macOS can show the lock screen in another size before it returns to the chosen one.
+    [NSNotificationCenter.defaultCenter addObserverForName:NSApplicationDidChangeScreenParametersNotification object:nil queue:nil
+        usingBlock:^(NSNotification *note) { [panel setFrame:place() display:YES]; }];
     if (hint) {
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 4 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ exit(0); });
         [app run];
